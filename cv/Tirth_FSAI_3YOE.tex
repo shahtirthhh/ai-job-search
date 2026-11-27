@@ -25,12 +25,10 @@
 \newcommand{\project}[2]{\needspace{4\baselineskip}\vspace{3pt}\textbf{#1}\par\textit{#2}\par\vspace{1pt}}
 
 \setlist[itemize]{leftmargin=1.3em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
-
 \hypersetup{pdftitle={Tirth Shah - Full Stack AI Engineer Resume}, pdfauthor={Tirth Shah}}
 
 \begin{document}
 
-% ---------- HEADER ----------
 \begin{center}
   {\LARGE \textbf{TIRTH SHAH}}\\[3pt]
   Full Stack AI Engineer | LLM Applications, Agents \& RAG | M.Tech in AI, IIT Jodhpur\\[3pt]
@@ -39,12 +37,9 @@
   \href{https://github.com/shahtirthhh}{github.com/shahtirthhh} |
   \href{https://tirthcodes.dev}{tirthcodes.dev}
 \end{center}
-
-% ---------- SUMMARY ----------
 \section{Summary}
 Full stack AI engineer with 3 years of experience taking LLM products from first design to production: React and Angular frontends, Node.js, NestJS, and FastAPI services, event-driven backends on Kafka and Redis, and LLM features (RAG, LangChain and LangGraph agents, fine-tuned Hugging Face models) traced and evaluated with LangSmith, deployed on AWS and GCP with Docker. Mentors junior developers, runs sprints and design reviews, and builds daily with Claude Code under a test-and-review discipline.
 
-% ---------- SKILLS ----------
 \section{Technical Skills}
 \textbf{AI \& LLM:} LangChain, LangGraph, LangSmith, RAG, Embeddings, Vector Search (ChromaDB), Hugging Face Transformers, Model Fine-tuning, LLM Evaluation, Prompt Engineering, OpenAI API (Function Calling), Claude API, Gemini API\\
 \textbf{AI-Assisted Development:} Claude Code (CLAUDE.md conventions, custom slash commands, AI-assisted test generation and refactoring)\\
@@ -55,7 +50,6 @@ Full stack AI engineer with 3 years of experience taking LLM products from first
 \textbf{Voice \& Messaging:} Twilio, Telnyx, FreeSWITCH, ElevenLabs, Vapi, Retell AI, WhatsApp Cloud API (Embedded Signup)\\
 \textbf{Leadership:} Mentoring, Code Reviews, Pair Programming, Agile/Scrum, Sprint Planning, Design Reviews
 
-% ---------- EXPERIENCE ----------
 \section{Work Experience}
 \company{Digipine Infotech LLP}{Ahmedabad, India}
 \position{Software/AI Engineer}{Sep 2023 \textendash{} Present}
@@ -63,16 +57,16 @@ Full stack AI engineer with 3 years of experience taking LLM products from first
   \item Shipped 5 production AI, voice, and messaging products from design to deployment on AWS and GCP, by building React and Angular frontends, Node.js, NestJS, and FastAPI services, and LLM features with LangChain and LangGraph.
   \item Delivered 2 product tracks on schedule for 2 consecutive quarters with a team of 3 developers, by running Agile sprints, weekly design reviews, and mandatory pull request reviews.
   \item Cut onboarding time for 2 interns from 2 weeks to 1 and had both shipping reviewed pull requests in their first sprint, by mentoring them through structured code reviews, pair programming, and a documented local Docker setup.
-  \item Shortened feature delivery by about 20\% across the team, by introducing Claude Code with shared CLAUDE.md project conventions and custom slash commands for scaffolding and test generation, with every AI-generated change gated by Jest tests and human code review.
+  \item Shortened feature delivery by about 20\% across the team, by introducing Claude Code with shared CLAUDE.md project conventions and custom slash commands for scaffolding and test generation, with every AI-generated change gated by tests and human code review.
   \item Caught answer-quality regressions before release on 3 LLM features, measured against labeled test sets of about 60 questions each, by adding LangSmith tracing and evaluation runs to every prompt, model, and retrieval change.
   \item Reduced recurring production errors by about 30\% over one quarter, as tracked in Sentry, by adding Sentry to frontend and backend apps and making Jest unit tests a required GitHub Actions check.
 \end{itemize}
 
-% ---------- PROJECTS ----------
 \section{Projects}
-\project{Omni-channel Communication Platform (WhatsApp, SMS, Voice)}{React, Redux Toolkit, Node.js, Express.js, LangChain, RAG, ChromaDB, LangSmith, Kafka, MongoDB, WhatsApp Cloud API, Twilio, Docker, AWS ECS}
+\project{Omni-channel Communication Platform (WhatsApp, SMS, Voice)}{React, Redux Toolkit, Node.js, Express.js, LangChain, RAG, ChromaDB, LangSmith, Hugging Face, PyTorch, Kafka, MongoDB, WhatsApp Cloud API, Docker, AWS ECS}
 \begin{itemize}
   \item Raised support bot answer accuracy from about 65\% to 80\% on a 60-question labeled test set, by building a per-tenant RAG knowledge base with LangChain and ChromaDB and tuning chunk size, top-k, and similarity threshold with LangSmith evaluations.
+  \item Routed incoming customer messages to the right bot flow at about 90\% accuracy on a held-out set, by fine-tuning a Hugging Face DistilBERT intent classifier in PyTorch on about 3K labeled messages and serving it behind a FastAPI endpoint.
   \item Cut client onboarding from about 2 days of manual setup to under 15 minutes, by implementing Meta's Embedded Signup flow (token exchange, webhook subscriptions) in a React wizard backed by Express APIs.
   \item Delivered messages in under 1 second at about 10K events per day with no cross-tenant data issues, by partitioning Kafka topics by tenant and containerizing the routing layer on AWS ECS.
 \end{itemize}
@@ -108,18 +102,19 @@ Full stack AI engineer with 3 years of experience taking LLM products from first
 
 \project{Bulk Call Forwarding Platform}{Angular, RxJS, Node.js, FreeSWITCH, Kafka, Redis, Docker, Kubernetes, AWS ECS}
 \begin{itemize}
-  \item Handled about 100 simultaneous calls with routing latency under 300 ms in load tests, by consuming FreeSWITCH call events through Kafka and resolving forwarding rules from Redis, with an Angular dashboard for operators.
+  \item Handled about 100 simultaneous calls with routing latency under 300 ms in load tests, by consuming FreeSWITCH call events through Kafka and resolving forwarding rules from Redis instead of database queries.
 \end{itemize}
 
-% ---------- OPEN SOURCE ----------
 \section{Open Source}
-\project{void-snippets (Creator \& Maintainer) \textendash{} \href{https://www.npmjs.com/package/@void-snippets/core}{npmjs.com/package/@void-snippets/core}}{TypeScript, React, TanStack Query, Socket.IO, pnpm Monorepo, Jest}
+\project{void-snippets (Creator \& Maintainer) \textendash{} \href{https://www.npmjs.com/package/@void-snippets/core}{npmjs.com/package/@void-snippets/core}}{TypeScript, React, TanStack Query, Socket.IO, pnpm Monorepo, Jest, GitHub Actions}
 \begin{itemize}
-  \item Reached about 200 weekly NPM downloads in 3 months and saved about 1 hour of setup per feature across 3 internal codebases, by publishing a typed monorepo of HTTP, TanStack Query, and Socket.IO helpers.
+  \item Reached about 200 weekly NPM downloads in 3 months and saved about 1 hour of setup per feature across 3 internal codebases, by publishing a typed pnpm monorepo of HTTP, TanStack Query, and Socket.IO helpers.
+  \item Removed repeated API boilerplate from React apps, by shipping a typed HTTP client with request interceptors, TanStack Query hook factories with consistent cache keys, and Socket.IO hooks that reconnect and clean up listeners automatically.
+  \item Kept releases backward-compatible, by running Jest tests on every pull request in GitHub Actions and publishing versioned packages to npm from CI.
 \end{itemize}
 
-% ---------- EDUCATION ----------
 \section{Education}
-\textbf{Indian Institute of Technology Jodhpur}, M.Tech in Artificial Intelligence \hfill 2026 \textendash{} 2028 (Expected)\par
+\textbf{Indian Institute of Technology Jodhpur}, M.Tech in Artificial Intelligence \hfill 2026 \textendash{} 2028\par
+Coursework: Deep Learning (CNNs, RNNs, Transformers, PyTorch), Machine Learning, Mathematics for AI\par
 
 \end{document}
