@@ -1,0 +1,120 @@
+\documentclass[a4paper,10pt]{article}
+% ---------- ATS-safe preamble: single column, standard fonts, no icons, no tables ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[expansion=false,protrusion=false]{microtype}
+\DisableLigatures{encoding = *, family = *}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\geometry{a4paper, left=1.3cm, top=1.1cm, right=1.3cm, bottom=1.1cm}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{\MakeUppercase}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\newcommand{\company}[2]{\textbf{#1} \hfill #2\par}
+\newcommand{\position}[2]{\textit{#1} \hfill \textit{#2}\par\vspace{1pt}}
+\newcommand{\project}[2]{\needspace{4\baselineskip}\vspace{3pt}\textbf{#1}\par\textit{#2}\par\vspace{1pt}}
+
+\setlist[itemize]{leftmargin=1.3em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\hypersetup{pdftitle={Tirth Shah - Full Stack AI Engineer Resume}, pdfauthor={Tirth Shah}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{TIRTH SHAH}}\\[3pt]
+  Full Stack AI Engineer | LLM Applications, Agents \& RAG | M.Tech in AI, IIT Jodhpur\\[3pt]
+  Ahmedabad, India (Open to Relocation) | +91-9377461119 | \href{mailto:shahtirth0212@gmail.com}{shahtirth0212@gmail.com}\\[2pt]
+  \href{https://linkedin.com/in/shahtirthhh}{linkedin.com/in/shahtirthhh} |
+  \href{https://github.com/shahtirthhh}{github.com/shahtirthhh} |
+  \href{https://tirthcodes.dev}{tirthcodes.dev}
+\end{center}
+\section{Summary}
+Full stack AI engineer with 2+ years of experience taking LLM products from first design to production: React and Angular frontends, Node.js, NestJS, and FastAPI services, event-driven backends on Kafka and Redis, and LLM features (RAG, LangChain and LangGraph agents, fine-tuned Hugging Face models) traced and evaluated with LangSmith, deployed on AWS and GCP with Docker. Mentors junior developers, runs sprints and design reviews, and builds daily with Claude Code under a test-and-review discipline.
+
+\section{Technical Skills}
+\textbf{AI \& LLM:} LangChain, LangGraph, LangSmith, RAG, Embeddings, Vector Search (ChromaDB), Hugging Face Transformers, Model Fine-tuning, LLM Evaluation, Prompt Engineering, OpenAI API (Function Calling), Claude API, Gemini API\\
+\textbf{AI-Assisted Development:} Claude Code (CLAUDE.md conventions, custom slash commands, AI-assisted test generation and refactoring)\\
+\textbf{Languages:} TypeScript, JavaScript, Python, SQL\\
+\textbf{Frontend:} React, Next.js, Redux Toolkit, TanStack Query, Angular, RxJS, Tailwind CSS\\
+\textbf{Backend \& Data:} Node.js, Express.js, NestJS, FastAPI, REST APIs, WebSocket, Socket.IO, Apache Kafka, Redis, PostgreSQL, MongoDB\\
+\textbf{Cloud \& DevOps:} AWS (EC2, ECS, S3, Lambda), GCP, Docker, Kubernetes, NGINX, GitHub Actions CI/CD, Jest, Sentry\\
+\textbf{Voice \& Messaging:} Twilio, Telnyx, FreeSWITCH, ElevenLabs, Vapi, Retell AI, WhatsApp Cloud API (Embedded Signup)\\
+\textbf{Leadership:} Mentoring, Code Reviews, Pair Programming, Agile/Scrum, Sprint Planning, Design Reviews
+
+\section{Work Experience}
+\company{Digipine Infotech LLP}{Ahmedabad, India}
+\position{Software/AI Engineer}{Sep 2024 \textendash{} Present}
+\begin{itemize}
+  \item Shipped 5 production AI, voice, and messaging products from design to deployment on AWS and GCP, by building React and Angular frontends, Node.js, NestJS, and FastAPI services, and LLM features with LangChain and LangGraph.
+  \item Delivered 2 product tracks on schedule for 2 consecutive quarters with a team of 3 developers, by running Agile sprints, weekly design reviews, and mandatory pull request reviews.
+  \item Cut onboarding time for 2 interns from 2 weeks to 1 and had both shipping reviewed pull requests in their first sprint, by mentoring them through structured code reviews, pair programming, and a documented local Docker setup.
+  \item Shortened feature delivery by about 20\% across the team, by introducing Claude Code with shared CLAUDE.md project conventions and custom slash commands for scaffolding and test generation, with every AI-generated change gated by tests and human code review.
+  \item Caught answer-quality regressions before release on 3 LLM features, measured against labeled test sets of about 60 questions each, by adding LangSmith tracing and evaluation runs to every prompt, model, and retrieval change.
+  \item Reduced recurring production errors by about 30\% over one quarter, as tracked in Sentry, by adding Sentry to frontend and backend apps and making Jest unit tests a required GitHub Actions check.
+\end{itemize}
+
+\section{Projects}
+\project{Omni-channel Communication Platform (WhatsApp, SMS, Voice)}{React, Redux Toolkit, Node.js, Express.js, LangChain, RAG, ChromaDB, LangSmith, Hugging Face, PyTorch, Kafka, MongoDB, WhatsApp Cloud API, Docker, AWS ECS}
+\begin{itemize}
+  \item Raised support bot answer accuracy from about 65\% to 80\% on a 60-question labeled test set, by building a per-tenant RAG knowledge base with LangChain and ChromaDB and tuning chunk size, top-k, and similarity threshold with LangSmith evaluations.
+  \item Routed incoming customer messages to the right bot flow at about 90\% accuracy on a held-out set, by fine-tuning a Hugging Face DistilBERT intent classifier in PyTorch on about 3K labeled messages and serving it behind a FastAPI endpoint.
+  \item Cut client onboarding from about 2 days of manual setup to under 15 minutes, by implementing Meta's Embedded Signup flow (token exchange, webhook subscriptions) in a React wizard backed by Express APIs.
+  \item Delivered messages in under 1 second at about 10K events per day with no cross-tenant data issues, by partitioning Kafka topics by tenant and containerizing the routing layer on AWS ECS.
+\end{itemize}
+
+\project{AI Debt Recovery Agent (Human-in-the-Loop)}{LangGraph, OpenAI API (Function Calling), RAG, ChromaDB, LangSmith, Python, FastAPI, React, Docker, GCP}
+\begin{itemize}
+  \item Cut case review time by about 40\% across about 500 accounts per month, by building a LangGraph agent that retrieves account history and recovery policies from ChromaDB and proposes next actions through function calling.
+  \item Kept every agent action under human control, by pausing the graph for staff approval in a React dashboard backed by FastAPI, with each run traced in LangSmith for review.
+\end{itemize}
+
+\project{A2P/10DLC Compliance Bot}{React, NestJS, LangChain, RAG, Vector Search, Gemini API, Twilio, Jest, AWS EC2, NGINX}
+\begin{itemize}
+  \item Raised first-attempt carrier registration approval from about 60\% to 75\% across 20 pilot accounts, by building a bot that connects a user's Twilio account, analyzes their website, and returns a compliance report with fixes.
+  \item Cut manual compliance review from about 2 hours to 10 minutes per account, by combining LangChain RAG over carrier guidelines with the Gemini API in a Jest-tested NestJS service.
+\end{itemize}
+
+\project{Real-time Football Coaching Platform (SaaS)}{Next.js, React, Tailwind CSS, Node.js, Express.js, Claude API, LangChain, Socket.IO, MongoDB, Docker, AWS EC2}
+\begin{itemize}
+  \item Cut coach session planning from about 1 hour to 10 minutes, by generating training sessions as schema-validated JSON with the Claude API and LangChain and rendering them as animated drills in React.
+  \item Kept shared session boards in sync for about 50 concurrent users with updates under 500 ms, by broadcasting changes over Socket.IO rooms and saving debounced snapshots to MongoDB.
+\end{itemize}
+
+\project{Voice AI Agent for Lead Follow-up}{ElevenLabs, Vapi, Twilio, LLM Function Calling, NestJS, React, Redis, Docker, AWS EC2}
+\begin{itemize}
+  \item Reached about 15\% more previously missed leads and cut pre-qualification time by about 25\%, by building a voice agent that calls leads back, collects details through LLM function calls, keeps call state in Redis, and hands qualified leads to a human.
+\end{itemize}
+
+\project{AI Story and Image Sharing Mobile App (Backend)}{NestJS, OpenAI API, Ideogram API, Kafka, Redis, RevenueCat, Docker, GitHub Actions}
+\begin{itemize}
+  \item Generated about 500 personalized stories and images per day, by orchestrating OpenAI and Ideogram calls with dynamic prompt templates behind a Kafka job queue.
+  \item Sustained 150 concurrent users at p95 response time under 300 ms in load tests, by caching hot reads in Redis and shipping Docker builds through GitHub Actions.
+\end{itemize}
+
+\project{Bulk Call Forwarding Platform}{Angular, RxJS, Node.js, FreeSWITCH, Kafka, Redis, Docker, Kubernetes, AWS ECS}
+\begin{itemize}
+  \item Handled about 100 simultaneous calls with routing latency under 300 ms in load tests, by consuming FreeSWITCH call events through Kafka and resolving forwarding rules from Redis instead of database queries.
+\end{itemize}
+
+\section{Open Source}
+\project{void-snippets (Creator \& Maintainer) \textendash{} \href{https://www.npmjs.com/package/@void-snippets/core}{npmjs.com/package/@void-snippets/core}}{TypeScript, React, TanStack Query, Socket.IO, pnpm Monorepo, Jest, GitHub Actions}
+\begin{itemize}
+  \item Reached about 200 weekly NPM downloads in 3 months and saved about 1 hour of setup per feature across 3 internal codebases, by publishing a typed pnpm monorepo of HTTP, TanStack Query, and Socket.IO helpers.
+  \item Removed repeated API boilerplate from React apps, by shipping a typed HTTP client with request interceptors, TanStack Query hook factories with consistent cache keys, and Socket.IO hooks that reconnect and clean up listeners automatically.
+  \item Kept releases backward-compatible, by running Jest tests on every pull request in GitHub Actions and publishing versioned packages to npm from CI.
+\end{itemize}
+
+\section{Education}
+\textbf{Indian Institute of Technology Jodhpur}, M.Tech in Artificial Intelligence \hfill 2026 \textendash{} 2028\par
+Coursework: Deep Learning (CNNs, RNNs, Transformers, PyTorch), Machine Learning, Mathematics for AI\par
+
+\end{document}
