@@ -14,12 +14,12 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 
-\geometry{a4paper, left=1.3cm, top=1.0cm, right=1.3cm, bottom=1.0cm}
+\geometry{a4paper, left=1.3cm, top=0.8cm, right=1.3cm, bottom=0.8cm}
 \setlength{\parindent}{0pt}
 \pagestyle{empty}
 
 \titleformat{\section}{\large\bfseries}{}{0pt}{\MakeUppercase}[\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
 
 \newcommand{\company}[2]{\textbf{#1} \hfill #2\par}
 \newcommand{\position}[2]{\textit{#1} \hfill \textit{#2}\par\vspace{1pt}}
@@ -43,15 +43,15 @@
 
 % ---------- SUMMARY ----------
 \section{Summary}
-Frontend-focused software engineer with 2 years of experience building React, Redux Toolkit, and TypeScript interfaces for SaaS products, including a customer communication platform where businesses run WhatsApp, SMS, and voice conversations. Writes tested, reviewed code (Jest, GitHub Actions), works through design reviews and pair programming with backend engineers and clients and maintains an open source React library on npm.
+Frontend-focused software engineer with 2 years of experience building React, Redux Toolkit, and TypeScript interfaces for SaaS products, including a customer communication platform where businesses run WhatsApp, SMS, and voice conversations. Integrates GraphQL and REST APIs, writes unit, integration, and end-to-end tests, builds responsive and accessible UIs, and maintains an open source React library on npm.
 
 % ---------- SKILLS ----------
 \section{Technical Skills}
 \textbf{Languages:} TypeScript, JavaScript (ES6+), HTML5, CSS3, Python, SQL\\
-\textbf{Frontend:} React (Hooks), Redux Toolkit, TanStack Query, Next.js, Angular, RxJS, Tailwind CSS, Socket.IO client\\
-\textbf{Testing \& Quality:} Jest, Code Reviews, Pair Programming, Sentry, GitHub Actions CI\\
-\textbf{APIs \& Backend:} REST APIs, WebSocket, Node.js, Express.js, NestJS, MongoDB, PostgreSQL\\
-\textbf{Cloud \& Tools:} AWS (EC2, ECS, S3), GCP, Docker, Git, Claude Code (AI-assisted development)
+\textbf{Frontend:} React (Hooks, Context, React Router), Redux Toolkit, TanStack Query, Apollo Client, Next.js, Angular, RxJS, Tailwind CSS\\
+\textbf{Testing \& Quality:} Jest, React Testing Library, Playwright (E2E), ESLint, Prettier, Sentry, GitHub Actions CI\\
+\textbf{UI Standards \& Tooling:} Responsive Design, Cross-browser Testing, Accessibility (WCAG 2.1, ARIA, axe), Webpack, Babel, Vite\\
+\textbf{APIs \& Cloud:} GraphQL, REST APIs, WebSocket, Node.js, NestJS, MongoDB, PostgreSQL, AWS, GCP, Docker, Claude Code
 
 % ---------- EXPERIENCE ----------
 \section{Work Experience}
@@ -60,16 +60,18 @@ Frontend-focused software engineer with 2 years of experience building React, Re
 \begin{itemize}
   \item Shipped 5 production SaaS products from design to deployment, by building React, Next.js, and Angular frontends in TypeScript with Redux Toolkit and TanStack Query on top of Node.js and NestJS REST APIs.
   \item Reduced recurring frontend errors by about 30\% over one quarter, as tracked in Sentry, by adding Sentry to the React and Angular apps and making Jest unit tests a required GitHub Actions check.
-  \item Kept state management and data-fetching patterns consistent across 3 React codebases, by extracting typed hooks into a shared library (void-snippets) and holding to them in pull request reviews.
+  \item Kept state management and data-fetching patterns consistent across 3 React codebases, by extracting typed hooks into a shared library (void-snippets), sharing ESLint and Prettier configs, and enforcing them in pull request reviews.
   \item Delivered 2 product tracks on schedule for 2 consecutive quarters with 3 developers, and cut onboarding for 2 interns from 2 weeks to 1, by running sprints, design reviews, pull request reviews, and pair programming.
-  \item Shortened feature delivery by about 20\% across the team, by introducing Claude Code with shared project conventions for scaffolding and test generation, with every AI-generated change gated by tests and human review.
+  \item Caught regressions before release on the 2 most-used user flows (onboarding and messaging), by adding React Testing Library integration tests and Playwright end-to-end tests to the GitHub Actions pipeline.
 \end{itemize}
 
 % ---------- PROJECTS ----------
 \section{Projects}
-\project{Omni-channel Communication Platform (WhatsApp, SMS, Voice)}{React, TypeScript, Redux Toolkit, TanStack Query, Tailwind CSS, Node.js, WhatsApp Cloud API}
+\project{Omni-channel Communication Platform (WhatsApp, SMS, Voice)}{React, TypeScript, Redux Toolkit, TanStack Query, Tailwind CSS, Webpack, Playwright, Node.js, WhatsApp Cloud API}
 \begin{itemize}
   \item Cut client onboarding from about 2 days of manual setup to under 15 minutes, by building a multi-step React and TypeScript wizard around Meta's Embedded Signup flow, with Redux Toolkit state and per-step validation.
+  \item Cut dashboard initial load time by about 35\% (Lighthouse performance score from about 60 to 85), by code-splitting routes with React.lazy and Webpack chunks, memoizing list rows, and virtualizing the conversation list.
+  \item Made the onboarding wizard usable by keyboard and screen reader to WCAG 2.1 AA, by adding ARIA labels, focus management, and axe checks, and verified layouts on Chrome, Safari, Firefox, and mobile breakpoints.
 \end{itemize}
 
 \project{Real-time Football Coaching Platform (SaaS)}{Next.js, React, TypeScript, Redux Toolkit, Tailwind CSS, Socket.IO, Claude API}
@@ -78,21 +80,17 @@ Frontend-focused software engineer with 2 years of experience building React, Re
   \item Kept shared session boards in sync for about 50 concurrent users with updates under 500 ms, by applying Socket.IO room events to Redux Toolkit state and debouncing saves to the API.
 \end{itemize}
 
-\project{Bulk Call Forwarding Platform}{Angular, RxJS, TypeScript, WebSocket, Node.js}
-\begin{itemize}
-  \item Cut operator time to change routing rules from about 20 minutes to under 1 minute, by building an Angular dashboard with RxJS live call-state streams over WebSocket and bulk rule editing.
-\end{itemize}
-
 % ---------- OPEN SOURCE ----------
 \section{Open Source}
-\project{void-snippets (Creator \& Maintainer) \textendash{} \href{https://www.npmjs.com/package/@void-snippets/core}{npmjs.com/package/@void-snippets/core}}{TypeScript, React, TanStack Query, Socket.IO, pnpm Monorepo, Jest, GitHub Actions}
+\project{void-snippets (Creator \& Maintainer) \textendash{} \href{https://www.npmjs.com/package/@void-snippets/core}{npmjs.com/package/@void-snippets/core}}{TypeScript, React, TanStack Query, Apollo Client, GraphQL, Socket.IO, pnpm Monorepo, Jest, GitHub Actions}
 \begin{itemize}
   \item Reached about 200 weekly NPM downloads in 3 months and saved about 1 hour of setup per feature across 3 internal codebases, by publishing a typed pnpm monorepo of HTTP, TanStack Query, and Socket.IO helpers.
-  \item Removed API boilerplate from React apps, by shipping a typed HTTP client with interceptors, TanStack Query hook factories, and Socket.IO hooks that reconnect and clean up listeners.
+  \item Removed API boilerplate from React apps, by shipping a typed HTTP client, TanStack Query hook factories, typed Apollo Client hooks for GraphQL queries generated with GraphQL Code Generator, and self-reconnecting Socket.IO hooks.
 \end{itemize}
 
 % ---------- EDUCATION ----------
 \section{Education}
-\textbf{Indian Institute of Technology Jodhpur}, M.Tech in Artificial Intelligence \hfill 2026 \textendash{} 2028\par
+\textbf{Indian Institute of Technology Jodhpur}, M.Tech in Artificial Intelligence (Executive) \hfill 2026 \textendash{} 2028\par
+\textbf{LDRP Institute of Technology and Research (LDRP-ITR)}, B.Tech in Computer Engineering \hfill 2020 \textendash{} 2024\par
 
 \end{document}
