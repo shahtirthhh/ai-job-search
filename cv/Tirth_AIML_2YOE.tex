@@ -1,4 +1,4 @@
-\documentclass[a4paper,10pt]{article}
+\documentclass[a4paper,11pt]{article}
 % ---------- ATS-safe preamble: single column, standard fonts, no icons, no tables ----------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -13,18 +13,18 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 
-\geometry{a4paper, left=1.1cm, top=0.9cm, right=1.1cm, bottom=0.9cm}
+\geometry{a4paper, left=1.3cm, top=1.1cm, right=1.3cm, bottom=1.1cm}
 \setlength{\parindent}{0pt}
 \pagestyle{empty}
 
 \titleformat{\section}{\large\bfseries}{}{0pt}{\MakeUppercase}[\titlerule]
-\titlespacing*{\section}{0pt}{3.5pt}{3pt}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
 \newcommand{\company}[2]{\textbf{#1} \hfill #2\par}
 \newcommand{\position}[2]{\textit{#1} \hfill \textit{#2}\par\vspace{1pt}}
-\newcommand{\project}[2]{\needspace{4\baselineskip}\vspace{1.0pt}\textbf{#1}\par\textit{#2}\par\vspace{1pt}}
+\newcommand{\project}[2]{\needspace{4\baselineskip}\vspace{3pt}\textbf{#1}\par\textit{#2}\par\vspace{1pt}}
 
-\setlist[itemize]{leftmargin=1.3em, itemsep=0.3pt, topsep=2pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.3em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
 \hypersetup{pdftitle={Tirth Shah - AI/ML Engineer Resume}, pdfauthor={Tirth Shah}}
 
 \begin{document}
@@ -38,7 +38,7 @@
   \href{https://tirthcodes.dev}{tirthcodes.dev}
 \end{center}
 \section{Summary}
-AI/ML engineer with 2+ years of experience building production LLM systems: RAG pipelines, LangGraph agents with human-in-the-loop control, fine-tuned Hugging Face transformer models in PyTorch, and evaluation with LangSmith against labeled test sets, served through FastAPI on AWS and GCP.
+AI/ML engineer with 2+ years of experience building production LLM systems: RAG pipelines, LangGraph agents with human-in-the-loop control, fine-tuned Hugging Face transformer models in PyTorch, and evaluation with LangSmith against labeled test sets, served through FastAPI on AWS and GCP. Pursuing an M.Tech in AI (Executive) at IIT Jodhpur, works in Agile teams, and builds daily with Claude Code.
 
 \section{Technical Skills}
 \textbf{LLM Engineering:} LangChain, LangGraph, LangSmith, RAG, Agents, Function Calling, Vector Search (ChromaDB, FAISS), Prompt Engineering, LLM Evaluation, OpenAI API, Claude API\\
@@ -46,7 +46,8 @@ AI/ML engineer with 2+ years of experience building production LLM systems: RAG 
 \textbf{MLOps \& Serving:} FastAPI, Docker, MLflow, Weights \& Biases, AWS (SageMaker, Lambda), GCP (Vertex AI), GitHub Actions\\
 \textbf{Languages:} Python, SQL, TypeScript, JavaScript\\
 \textbf{Data \& Backend:} PostgreSQL (pgvector), MongoDB, Redis, Apache Kafka, REST APIs, Node.js, React\\
-\textbf{Practices \& Tools:} Agile/Scrum, Sprint Planning, Code Reviews, Pair Programming, Mentoring, Git, Jira, Postman, Claude Code
+\textbf{CS Fundamentals:} Data Structures \& Algorithms, Object-Oriented Design, Design Patterns, System Design, Operating Systems, DBMS, Computer Networks\\
+\textbf{Practices \& Tools:} Agile/Scrum, Sprint Planning, Stand-ups, Retrospectives, Code Reviews, Pair Programming, Mentoring, Git, Jira, Confluence, Postman, Claude Code (AI-assisted development)
 
 \section{Work Experience}
 \company{Digipine Infotech LLP}{Ahmedabad, India}
@@ -54,8 +55,10 @@ AI/ML engineer with 2+ years of experience building production LLM systems: RAG 
 \begin{itemize}
   \item Shipped 5 production AI, voice, and messaging products from design to deployment on AWS and GCP, by building RAG pipelines, LangGraph agents, and fine-tuned Hugging Face models served through FastAPI.
   \item Caught answer-quality regressions before release on 3 LLM features, measured against labeled test sets of about 60 questions each, by adding LangSmith tracing and evaluation runs to every prompt, model, and retrieval change.
-  \item Delivered 2 product tracks on schedule for 2 consecutive quarters with a team of 3 developers and cut intern onboarding from 2 weeks to 1, by running Agile/Scrum sprints, design reviews, and pull request reviews, and mentoring through pair programming.
-  \item Shortened feature delivery by about 20\%, by introducing Claude Code with shared CLAUDE.md conventions for scaffolding and test generation, with every change gated by tests and code review.
+  \item Delivered 2 product tracks on schedule for 2 consecutive quarters with a team of 3 developers, by running Agile/Scrum sprints (planning, daily stand-ups, retrospectives), weekly design reviews, and mandatory pull request reviews.
+  \item Cut onboarding time for 2 interns from 2 weeks to 1 and had both shipping reviewed pull requests in their first sprint, by mentoring them through structured code reviews, pair programming, and a documented local Docker setup.
+  \item Shortened feature delivery by about 20\% across the team, by introducing Claude Code with shared CLAUDE.md project conventions and custom slash commands for scaffolding and test generation, with every AI-generated change gated by tests and human code review.
+  \item Reduced recurring production errors by about 30\% over one quarter, as tracked in Sentry, by adding Sentry to frontend and backend apps and making Jest unit tests a required GitHub Actions check.
 \end{itemize}
 
 \section{Projects}
@@ -63,11 +66,13 @@ AI/ML engineer with 2+ years of experience building production LLM systems: RAG 
 \begin{itemize}
   \item Raised support bot answer accuracy from about 65\% to 80\% on a 60-question labeled test set, by building a per-tenant RAG knowledge base with LangChain and ChromaDB and tuning chunk size, top-k, and similarity threshold with LangSmith evaluations.
   \item Routed incoming customer messages to the right bot flow at about 90\% accuracy on a held-out set, by fine-tuning a Hugging Face DistilBERT intent classifier in PyTorch on about 3K labeled messages and serving it behind a FastAPI endpoint.
+  \item Delivered messages in under 1 second at about 10K events per day with no cross-tenant data issues, by partitioning Kafka topics by tenant and containerizing the routing layer on AWS ECS.
 \end{itemize}
 
 \project{AI Debt Recovery Agent (Human-in-the-Loop)}{Python, LangGraph, LangSmith, OpenAI API (Function Calling), RAG, ChromaDB, FastAPI, React, Docker, GCP}
 \begin{itemize}
   \item Cut case review time by about 40\% across about 500 accounts per month, by building a LangGraph agent that retrieves account history and recovery policies from ChromaDB and proposes next actions through function calling.
+  \item Kept every agent action under human control, by pausing the graph for staff approval in a React dashboard backed by FastAPI, with each run traced in LangSmith for review.
 \end{itemize}
 
 \project{Real-time Football Coaching Platform (SaaS)}{Claude API, LangChain, Structured Outputs, Python, FastAPI, Next.js, WebSocket, MongoDB, Docker, AWS EC2}
@@ -76,16 +81,22 @@ AI/ML engineer with 2+ years of experience building production LLM systems: RAG 
   \item Kept shared session boards in sync for about 50 concurrent users with updates under 500 ms, by broadcasting changes over WebSocket rooms and saving debounced snapshots to MongoDB.
 \end{itemize}
 
-\section{Open Source \& Achievements}
+\section{Open Source}
+\project{void-snippets (Creator \& Maintainer) \textendash{} \href{https://www.npmjs.com/package/@void-snippets/core}{npmjs.com/package/@void-snippets/core}}{TypeScript, React, TanStack Query, Socket.IO, pnpm Monorepo, Jest, GitHub Actions}
 \begin{itemize}
-  \item \textbf{void-snippets} (Creator \& Maintainer, \href{https://www.npmjs.com/package/@void-snippets/core}{npmjs.com/package/@void-snippets/core}): reached about 200 weekly NPM downloads in 3 months, by publishing a typed monorepo of HTTP, TanStack Query, and Socket.IO helpers for React.
+  \item Reached about 200 weekly NPM downloads in 3 months and saved about 1 hour of setup per feature across 3 internal codebases, by publishing a typed pnpm monorepo of HTTP, TanStack Query, and Socket.IO helpers.
+  \item Removed repeated API boilerplate from React apps, by shipping a typed HTTP client with request interceptors, TanStack Query hook factories with consistent cache keys, and Socket.IO hooks that reconnect and clean up listeners automatically.
+  \item Kept releases backward-compatible, by running Jest tests on every pull request in GitHub Actions and publishing versioned packages to npm from CI.
+\end{itemize}
+
+\section{Achievements}
+\begin{itemize}
   \item Solved 100+ data structures and algorithms problems on LeetCode (\href{https://leetcode.com/u/shahtirthhh/}{leetcode.com/u/shahtirthhh}).
 \end{itemize}
 
 \section{Education}
 \textbf{Indian Institute of Technology Jodhpur}, M.Tech in Artificial Intelligence (Executive) \hfill 2026 \textendash{} 2028\par
-\textbf{LDRP Institute of Technology and Research (LDRP-ITR)}, B.Tech in Computer Engineering \hfill 2020 \textendash{} 2024\par
-Coursework: Deep Learning (Transformers, PyTorch), Machine Learning, Data Structures \& Algorithms, DBMS\par
-
+\textbf{LDRP Institute of Technology and Research}, B.Tech in Computer Engineering \hfill 2020 \textendash{} 2024\par
+Coursework: Deep Learning (CNNs, RNNs, Transformers, PyTorch), Machine Learning, Data Structures \& Algorithms, DBMS\par
 
 \end{document}
